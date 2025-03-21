@@ -137,6 +137,13 @@ allow vendor_hal_perf_default hal_power_default:dir r_dir_perms;
 
 allow vendor_hal_perf_default self:capability { sys_nice setuid };
 
+# Service maneger
+allow vendor_hal_perf_default proc_security:dir search;
+allow vendor_hal_perf_default proc_t:dir search;
+allow vendor_hal_perf_default servicemanager:dir search;
+allow vendor_hal_perf_default proc_uid:dir search;
+allow vendor_hal_perf_default domain:dir search;
+
 # Rule for vndbinder usage
 allow vendor_hal_perf qdisplay_service:service_manager find;
 vndbinder_use(vendor_hal_perf);
