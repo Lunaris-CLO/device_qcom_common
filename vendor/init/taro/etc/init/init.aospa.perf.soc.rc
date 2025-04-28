@@ -13,21 +13,111 @@
 # limitations under the License.
 
 on property:vendor.post_boot.parsed=1
-    # CPUSets
-    write /dev/cpuset/audio-app/cpus 1-2
-    write /dev/cpuset/background/cpus 0-1
-    write /dev/cpuset/foreground/cpus 0-6
-    write /dev/cpuset/restricted/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-3
-
     # Dex2oat
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
     setprop dalvik.vm.dex2oat-threads 6
 
-    # CPUFreq
+on property:persist.sys.device_power_mode=default
+    write /proc/sys/vm/swappiness 80
+    write /dev/cpuset/audio-app/cpus 1-2
+    write /dev/cpuset/background/cpus 0-1
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
     write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 500
     write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 20000
     write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 1000
     write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 10000
     write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 2000
     write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 5000
+    write /proc/sys/kernel/sched_util_clamp_min 1024
+    write /dev/cpuctl/top-app/cpu.uclamp.max max
+    write /dev/cpuctl/top-app/cpu.uclamp.min 32  
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.max max
+    write /dev/cpuctl/foreground/cpu.uclamp.min 32
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/background/cpu.uclamp.max 192
+    write /dev/cpuctl/background/cpu.uclamp.min 0
+    write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/system-background/cpu.uclamp.max 128
+    write /dev/cpuctl/system-background/cpu.uclamp.min 0
+    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.max max
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    setprop debug.hwui.target_cpu_time_percent 40
+
+on property:persist.sys.device_power_mode=performance
+    write /proc/sys/vm/swappiness 60
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 0
+    write /dev/cpuset/audio-app/cpus 0-6
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/restricted/cpus 0-7
+    write /dev/cpuset/system-background/cpus 0-7
+    write /dev/cpuset/background/cpus 0-3
+    write /proc/sys/kernel/sched_util_clamp_min 1024
+    write /dev/cpuctl/top-app/cpu.uclamp.max max
+    write /dev/cpuctl/top-app/cpu.uclamp.min 256
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.max max
+    write /dev/cpuctl/foreground/cpu.uclamp.min 192
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/background/cpu.uclamp.max 256
+    write /dev/cpuctl/background/cpu.uclamp.min 64
+    write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/system-background/cpu.uclamp.max 192
+    write /dev/cpuctl/system-background/cpu.uclamp.min 48
+    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.max max
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    setprop debug.hwui.target_cpu_time_percent 60
+
+on property:persist.sys.device_power_mode=powersave
+    write /proc/sys/vm/swappiness 100
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 3000
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 3000
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 2000
+    write /dev/cpuset/audio-app/cpus 0-1
+    write /dev/cpuset/top-app/cpus 0-5
+    write /dev/cpuset/foreground/cpus 0-4
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-1
+    write /dev/cpuset/background/cpus 0-1
+    write /proc/sys/kernel/sched_util_clamp_min 128
+    write /dev/cpuctl/top-app/cpu.uclamp.max 128
+    write /dev/cpuctl/top-app/cpu.uclamp.min 0
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/foreground/cpu.uclamp.max 80
+    write /dev/cpuctl/foreground/cpu.uclamp.min 0
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/background/cpu.uclamp.max max
+    write /dev/cpuctl/background/cpu.uclamp.min 20
+    write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40
+    write /dev/cpuctl/system-background/cpu.uclamp.min 0
+    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 75
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.max max
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 50
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    setprop debug.hwui.target_cpu_time_percent 10

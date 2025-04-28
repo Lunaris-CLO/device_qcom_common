@@ -186,7 +186,6 @@ endif
 # Enable adpf cpu hint session for SurfaceFlinger and HWUI
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     debug.sf.enable_adpf_cpu_hint=true \
-    debug.hwui.target_cpu_time_percent=40
     debug.hwui.use_hint_manager=true
 
 # Public Libraries
