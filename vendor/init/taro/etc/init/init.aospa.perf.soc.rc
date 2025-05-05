@@ -17,6 +17,14 @@ on property:vendor.post_boot.parsed=1
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
     setprop dalvik.vm.dex2oat-threads 6
 
+    # cpu shares
+    write /dev/cpuctl/system-background/cpu.uclamp.max 70
+    write /dev/cpuctl/top-app/cpu.shares 5120
+    write /dev/cpuctl/foreground/cpu.shares 4096
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
+    write /dev/cpuctl/background/cpu.uclamp.max 60    
+
 on property:persist.sys.device_power_mode=default
     write /proc/sys/vm/swappiness 80
     write /dev/cpuset/audio-app/cpus 1-2
@@ -32,9 +40,9 @@ on property:persist.sys.device_power_mode=default
     write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 2000
     write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 5000
     write /proc/sys/kernel/sched_util_clamp_min 1024
-    write /dev/cpuctl/top-app/cpu.uclamp.min 32  
+    write /dev/cpuctl/top-app/cpu.uclamp.min 32
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/foreground/cpu.uclamp.min 32
+    write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/background/cpu.uclamp.min 0
     write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
@@ -57,8 +65,8 @@ on property:persist.sys.device_power_mode=performance
     write /dev/cpuset/audio-app/cpus 0-6
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/restricted/cpus 0-7
-    write /dev/cpuset/system-background/cpus 0-7
+    write /dev/cpuset/restricted/cpus 0-5
+    write /dev/cpuset/system-background/cpus 0-5
     write /dev/cpuset/background/cpus 0-3
     write /proc/sys/kernel/sched_util_clamp_min 1024
     write /dev/cpuctl/top-app/cpu.uclamp.min 256
@@ -83,11 +91,11 @@ on property:persist.sys.device_power_mode=powersave
     write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 3000
     write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 5000
     write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 2000
-    write /dev/cpuset/audio-app/cpus 0-1
+    write /dev/cpuset/audio-app/cpus 0-3
     write /dev/cpuset/top-app/cpus 0-5
     write /dev/cpuset/foreground/cpus 0-4
     write /dev/cpuset/restricted/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-1
+    write /dev/cpuset/system-background/cpus 0-2
     write /dev/cpuset/background/cpus 0-1
     write /proc/sys/kernel/sched_util_clamp_min 128
     write /dev/cpuctl/top-app/cpu.uclamp.min 0
