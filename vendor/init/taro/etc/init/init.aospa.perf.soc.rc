@@ -19,11 +19,20 @@ on property:vendor.post_boot.parsed=1
 
     # cpu shares
     write /dev/cpuctl/system-background/cpu.uclamp.max 70
-    write /dev/cpuctl/top-app/cpu.shares 5120
-    write /dev/cpuctl/foreground/cpu.shares 4096
-    write /dev/cpuctl/dex2oat/cpu.shares 512
     write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
-    write /dev/cpuctl/background/cpu.uclamp.max 60    
+    write /dev/cpuctl/background/cpu.uclamp.max 60
+    # Setup cpu.shares to throttle background groups (bg ~ 2.55% sysbg ~ 5% dex2oat ~2.5%)
+    write /dev/cpuctl/background/cpu.shares 512
+    write /dev/cpuctl/system-background/cpu.shares 1024
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+    write /dev/cpuctl/system/cpu.shares 8192
+    # We only have system and background groups holding tasks and the groups below are empty
+    write /dev/cpuctl/camera-daemon/cpu.shares 20480
+    write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
+    write /dev/cpuctl/rt/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.shares 20480
+
 
 on property:persist.sys.device_power_mode=default
     write /proc/sys/vm/swappiness 80
