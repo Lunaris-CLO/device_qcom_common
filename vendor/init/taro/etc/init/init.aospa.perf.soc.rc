@@ -21,18 +21,6 @@ on property:vendor.post_boot.parsed=1
     write /dev/cpuctl/system-background/cpu.uclamp.max 70
     write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
     write /dev/cpuctl/background/cpu.uclamp.max 60
-    # Setup cpu.shares to throttle background groups (bg ~ 2.55% sysbg ~ 5% dex2oat ~2.5%)
-    write /dev/cpuctl/background/cpu.shares 512
-    write /dev/cpuctl/system-background/cpu.shares 1024
-    write /dev/cpuctl/dex2oat/cpu.shares 512
-    write /dev/cpuctl/system/cpu.shares 8192
-    # We only have system and background groups holding tasks and the groups below are empty
-    write /dev/cpuctl/camera-daemon/cpu.shares 20480
-    write /dev/cpuctl/foreground/cpu.shares 20480
-    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
-    write /dev/cpuctl/rt/cpu.shares 20480
-    write /dev/cpuctl/top-app/cpu.shares 20480
-
 
 on property:persist.sys.device_power_mode=default
     write /proc/sys/vm/swappiness 80
@@ -61,6 +49,15 @@ on property:persist.sys.device_power_mode=default
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/background/cpu.shares 512
+    write /dev/cpuctl/system-background/cpu.shares 1024
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+    write /dev/cpuctl/system/cpu.shares 1024
+    write /dev/cpuctl/camera-daemon/cpu.shares 20480
+    write /dev/cpuctl/foreground/cpu.shares 15360
+    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
+    write /dev/cpuctl/rt/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.shares 20480
     setprop debug.hwui.target_cpu_time_percent 40
 
 on property:persist.sys.device_power_mode=performance
@@ -90,6 +87,15 @@ on property:persist.sys.device_power_mode=performance
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/camera-daemon/cpu.uclamp.min 48
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/background/cpu.shares 256
+    write /dev/cpuctl/system-background/cpu.shares 512
+    write /dev/cpuctl/dex2oat/cpu.shares 256
+    write /dev/cpuctl/system/cpu.shares 512
+    write /dev/cpuctl/camera-daemon/cpu.shares 20480
+    write /dev/cpuctl/foreground/cpu.shares 10240
+    write /dev/cpuctl/nnapi-hal/cpu.shares 10240
+    write /dev/cpuctl/rt/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.shares 20480
     setprop debug.hwui.target_cpu_time_percent 60
 
 on property:persist.sys.device_power_mode=powersave
@@ -119,4 +125,13 @@ on property:persist.sys.device_power_mode=powersave
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/background/cpu.shares 128
+    write /dev/cpuctl/system-background/cpu.shares 256
+    write /dev/cpuctl/dex2oat/cpu.shares 256
+    write /dev/cpuctl/system/cpu.shares 256
+    write /dev/cpuctl/camera-daemon/cpu.shares 1024
+    write /dev/cpuctl/foreground/cpu.shares 2048
+    write /dev/cpuctl/nnapi-hal/cpu.shares 1024
+    write /dev/cpuctl/rt/cpu.shares 1024
+    write /dev/cpuctl/top-app/cpu.shares 4096
     setprop debug.hwui.target_cpu_time_percent 10
