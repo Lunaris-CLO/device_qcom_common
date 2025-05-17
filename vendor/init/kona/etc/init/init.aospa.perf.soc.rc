@@ -86,12 +86,12 @@ on property:persist.sys.device_power_mode=performance
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 0
     write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 0
     write /sys/devices/system/cpu/cpufreq/policy7/schedutil/down_rate_limit_us 0
-    write /dev/cpuset/audio-app/cpus 0-6
+    write /dev/cpuset/audio-app/cpus 1-4
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/restricted/cpus 0-5
-    write /dev/cpuset/system-background/cpus 0-5
-    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/background/cpus 0-2
     write /proc/sys/kernel/sched_util_clamp_min 1024
     write /dev/cpuctl/top-app/cpu.uclamp.min 256
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1

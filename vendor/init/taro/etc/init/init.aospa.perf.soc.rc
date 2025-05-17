@@ -36,9 +36,9 @@ on property:vendor.post_boot.parsed=1
     setprop dalvik.vm.dex2oat-threads 6
 
     # cpu shares
-    write /dev/cpuctl/system-background/cpu.uclamp.max 70
+    write /dev/cpuctl/system-background/cpu.uclamp.max 80
     write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
-    write /dev/cpuctl/background/cpu.uclamp.max 60
+    write /dev/cpuctl/background/cpu.uclamp.max 70
 
 on property:persist.sys.device_power_mode=default
     write /proc/sys/vm/swappiness 80
@@ -86,12 +86,12 @@ on property:persist.sys.device_power_mode=performance
     write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 0
     write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 0
     write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 0
-    write /dev/cpuset/audio-app/cpus 0-6
+    write /dev/cpuset/audio-app/cpus 1-4
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/restricted/cpus 0-5
-    write /dev/cpuset/system-background/cpus 0-5
-    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/background/cpus 0-2
     write /proc/sys/kernel/sched_util_clamp_min 1024
     write /dev/cpuctl/top-app/cpu.uclamp.min 256
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
