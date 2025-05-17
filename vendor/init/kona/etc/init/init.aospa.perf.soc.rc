@@ -26,11 +26,6 @@ on property:vendor.post_boot.parsed=1
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
     setprop dalvik.vm.dex2oat-threads 6
 
- # cpu shares
-    write /dev/cpuctl/system-background/cpu.uclamp.max 70
-    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
-    write /dev/cpuctl/background/cpu.uclamp.max 60
-
 on property:persist.sys.device_power_mode=default
     write /proc/sys/vm/swappiness 80
     write /dev/cpuset/audio-app/cpus 1-2
@@ -39,11 +34,15 @@ on property:persist.sys.device_power_mode=default
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/restricted/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /proc/sys/vm/dirty_background_ratio 15
+    write /proc/sys/vm/dirty_ratio 20
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 1000
     write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 10000
-    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us 1800
     write /sys/devices/system/cpu/cpufreq/policy7/schedutil/down_rate_limit_us 5000
     write /proc/sys/kernel/sched_util_clamp_min 1024
     write /dev/cpuctl/top-app/cpu.uclamp.min 32
@@ -83,6 +82,10 @@ on property:persist.sys.device_power_mode=performance
     write /dev/cpuset/restricted/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/background/cpus 0-2
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /proc/sys/vm/dirty_background_ratio  20
+    write /proc/sys/vm/dirty_ratio 40
     write /proc/sys/kernel/sched_util_clamp_min 1024
     write /dev/cpuctl/top-app/cpu.uclamp.min 256
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
@@ -121,6 +124,10 @@ on property:persist.sys.device_power_mode=powersave
     write /dev/cpuset/restricted/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-2
     write /dev/cpuset/background/cpus 0-1
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /proc/sys/vm/dirty_background_ratio 10
+    write /proc/sys/vm/dirty_ratio 0
     write /proc/sys/kernel/sched_util_clamp_min 128
     write /dev/cpuctl/top-app/cpu.uclamp.min 0
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 0
