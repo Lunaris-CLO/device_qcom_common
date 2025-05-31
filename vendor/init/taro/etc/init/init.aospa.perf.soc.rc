@@ -66,7 +66,6 @@ on property:persist.sys.device_power_mode=default
     write /dev/cpuctl/nnapi-hal/cpu.shares 20480
     write /dev/cpuctl/rt/cpu.shares 20480
     write /dev/cpuctl/top-app/cpu.shares 20480
-    setprop debug.hwui.target_cpu_time_percent 40
 
 on property:persist.sys.device_power_mode=performance
     write /proc/sys/vm/swappiness 60
@@ -108,7 +107,6 @@ on property:persist.sys.device_power_mode=performance
     write /dev/cpuctl/nnapi-hal/cpu.shares 10240
     write /dev/cpuctl/rt/cpu.shares 20480
     write /dev/cpuctl/top-app/cpu.shares 20480
-    setprop debug.hwui.target_cpu_time_percent 60
 
 on property:persist.sys.device_power_mode=powersave
     write /proc/sys/vm/swappiness 100
@@ -150,4 +148,3 @@ on property:persist.sys.device_power_mode=powersave
     write /dev/cpuctl/nnapi-hal/cpu.shares 1024
     write /dev/cpuctl/rt/cpu.shares 1024
     write /dev/cpuctl/top-app/cpu.shares 4096
-    setprop debug.hwui.target_cpu_time_percent 10
