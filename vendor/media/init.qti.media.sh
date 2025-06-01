@@ -57,11 +57,13 @@ case "$target" in
         esac
         ;;
     "parrot")
-        setprop vendor.mm.target.enable.qcom_parser 958531
+        setprop vendor.mm.target.enable.qcom_parser 1040463
         case "$soc_hwid" in
-            568|602|581|582)
+            568|602|581|582|653|654)
                 setprop vendor.media.target_variant "_ravelin"
-                setprop vendor.netflix.bsp_rev "Q4450-37037-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q4450-37037-1"
+                fi
                 ;;
             *)
                 setprop vendor.media.target_variant "_parrot_v2"
@@ -72,16 +74,18 @@ case "$target" in
                     setprop vendor.media.target_variant "_parrot_v1"
                 fi
 
-                setprop vendor.netflix.bsp_rev "Q6450-36256-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q6450-36256-1"
+                fi
                 ;;
         esac
         ;;
     "taro")
-        setprop vendor.mm.target.enable.qcom_parser 4096087
+        setprop vendor.mm.target.enable.qcom_parser 958543
         case "$soc_hwid" in
             506|547|564)
                 setprop vendor.media.target_variant "_diwali_v2"
-                setprop vendor.netflix.bsp_rev "Q7450-35705-1"
+                setprop vendor.netflix.bsp_rev ""
                 sku_ver=`cat /sys/devices/platform/soc/aa00000.qcom,vidc/sku_version` 2> /dev/null
                 if [ $sku_ver -eq 0 ]; then
                     setprop vendor.media.target_variant "_diwali_v0"
@@ -89,19 +93,28 @@ case "$target" in
                     setprop vendor.media.target_variant "_diwali_v1"
                 fi
 
-                setprop vendor.netflix.bsp_rev "Q7450-35705-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q7450-35705-1"
+                fi
                 ;;
             591)
                 setprop vendor.media.target_variant "_ukee"
-                setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                fi
                 ;;
             530|531|540)
                 setprop vendor.media.target_variant "_cape"
-                setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                #vincent.yan@media.video,2023/10/12,set netflix prop on all Android versions
+                #if [ $build_codename -le "13" ]; then
+                    setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                #fi
                 ;;
             *)
                 setprop vendor.media.target_variant "_taro"
-                setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q8450-34634-1"
+                fi
                 ;;
         esac
         ;;
@@ -126,9 +139,20 @@ case "$target" in
     "bengal")
         setprop vendor.mm.target.enable.qcom_parser 0
         case "$soc_hwid" in
-            518|561|585|586)
+            586)
+                setprop vendor.media.target_variant "_khaje_iot"
+                ;;
+            518|561|585)
                 setprop vendor.media.target_variant "_khaje_v0"
-                setprop vendor.netflix.bsp_rev "Q6115-31409-1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q6115-31409-1"
+                fi
+                ;;
+            417|444)
+                setprop vendor.media.target_variant "_bengal_v1"
+                if [ $build_codename -le "14" ]; then
+                    setprop vendor.netflix.bsp_rev "Q6115-31409-1"
+                fi
                 ;;
         esac
         ;;
