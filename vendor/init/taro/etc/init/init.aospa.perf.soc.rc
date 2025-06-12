@@ -3,49 +3,24 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-on boot
-    chown system system /dev/cpuset/cgroup.procs
-    chown system system /dev/cpuset/foreground/cgroup.procs
-    chown system system /dev/cpuset/background/cgroup.procs
-    chown system system /dev/cpuset/system-background/cgroup.procs
-    chown system system /dev/cpuset/top-app/cgroup.procs
-
-    chmod 0666 /dev/cpuset/foreground/cgroup.procs
-    chmod 0666 /dev/cpuset/background/cgroup.procs
-    chmod 0666 /dev/cpuset/system-background/cgroup.procs
-    chmod 0666 /dev/cpuset/top-app/cgroup.procs
-    chmod 0666 /dev/cpuset/cgroup.procs
-
-    chown system system /dev/stune/background/cgroup.procs
-    chown system system /dev/stune/top-app/cgroup.procs
-    chmod 0666 /dev/stune/background/cgroup.procs
-    chmod 0666 /dev/stune/top-app/cgroup.procs
-
 on property:vendor.post_boot.parsed=1
     # Dex2oat
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
     setprop dalvik.vm.dex2oat-threads 6
+    write /proc/sys/vm/swappiness 80
 
 on property:persist.sys.device_power_mode=default
-    write /proc/sys/vm/swappiness 80
     write /dev/cpuset/audio-app/cpus 1-2
     write /dev/cpuset/background/cpus 0-1
-    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/restricted/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sda/queue/add_random 0
-    write /proc/sys/vm/dirty_background_ratio 15
-    write /proc/sys/vm/dirty_ratio 20
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 20000
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 10000
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 1800
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 5000
+    write /proc/sys/kernel/sched_pelt_multiplier 2
     write /proc/sys/kernel/sched_util_clamp_min 1024
-    write /dev/cpuctl/top-app/cpu.uclamp.min 32
+    write /dev/cpuctl/top-app/cpu.uclamp.min 50
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
@@ -59,34 +34,26 @@ on property:persist.sys.device_power_mode=default
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/background/cpu.shares 512
     write /dev/cpuctl/system-background/cpu.shares 1024
+    write /dev/cpuctl/camera-daemon/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/nnapi-hal/cpu.shares 10240
+    write /dev/cpuctl/rt/cpu.shares 10240
+    write /dev/cpuctl/top-app/cpu.shares 20480
     write /dev/cpuctl/dex2oat/cpu.shares 512
     write /dev/cpuctl/system/cpu.shares 1024
-    write /dev/cpuctl/camera-daemon/cpu.shares 20480
-    write /dev/cpuctl/foreground/cpu.shares 15360
-    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
-    write /dev/cpuctl/rt/cpu.shares 20480
-    write /dev/cpuctl/top-app/cpu.shares 20480
 
 on property:persist.sys.device_power_mode=performance
-    write /proc/sys/vm/swappiness 60
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 0
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 0
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 0
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 0
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 0
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 0
-    write /dev/cpuset/audio-app/cpus 1-4
+    write /dev/cpuset/audio-app/cpus 1-2
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/restricted/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-3
-    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/restricted/cpus 0-1
+    write /dev/cpuset/system-background/cpus 0-1
+    write /dev/cpuset/background/cpus 0-1
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sda/queue/add_random 0
-    write /proc/sys/vm/dirty_background_ratio  20
-    write /proc/sys/vm/dirty_ratio 40
-    write /proc/sys/kernel/sched_util_clamp_min 1024
-    write /dev/cpuctl/top-app/cpu.uclamp.min 256
+    write /proc/sys/kernel/sched_pelt_multiplier 2
+    write /proc/sys/kernel/sched_util_clamp_min 320
+    write /dev/cpuctl/top-app/cpu.uclamp.min 80
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/foreground/cpu.uclamp.min 80
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
@@ -94,28 +61,21 @@ on property:persist.sys.device_power_mode=performance
     write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 48
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 0
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 48
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/background/cpu.shares 256
-    write /dev/cpuctl/system-background/cpu.shares 512
+    write /dev/cpuctl/system-background/cpu.shares 256
+    write /dev/cpuctl/camera-daemon/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/nnapi-hal/cpu.shares 5120
+    write /dev/cpuctl/rt/cpu.shares 5120
+    write /dev/cpuctl/top-app/cpu.shares 20480
     write /dev/cpuctl/dex2oat/cpu.shares 256
     write /dev/cpuctl/system/cpu.shares 512
-    write /dev/cpuctl/camera-daemon/cpu.shares 20480
-    write /dev/cpuctl/foreground/cpu.shares 10240
-    write /dev/cpuctl/nnapi-hal/cpu.shares 10240
-    write /dev/cpuctl/rt/cpu.shares 20480
-    write /dev/cpuctl/top-app/cpu.shares 20480
 
 on property:persist.sys.device_power_mode=powersave
-    write /proc/sys/vm/swappiness 100
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 5000
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 3000
-    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 3000
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 5000
-    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 2000
     write /dev/cpuset/audio-app/cpus 0-3
     write /dev/cpuset/top-app/cpus 0-5
     write /dev/cpuset/foreground/cpus 0-4
@@ -124,8 +84,7 @@ on property:persist.sys.device_power_mode=powersave
     write /dev/cpuset/background/cpus 0-1
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sda/queue/add_random 0
-    write /proc/sys/vm/dirty_background_ratio 10
-    write /proc/sys/vm/dirty_ratio 0
+    write /proc/sys/kernel/sched_pelt_multiplier 1
     write /proc/sys/kernel/sched_util_clamp_min 128
     write /dev/cpuctl/top-app/cpu.uclamp.min 0
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 0
